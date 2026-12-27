@@ -1,0 +1,26 @@
+{
+  "title": "The Asymptotic Surviving Rate of the Finite Square Grid is 5/8",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>On the finite n by n square grid, one firefighter protects a vertex before each spread from a single initial fire. For a source at ordered distances a ≤ b ≤ c ≤ d from the four sides, the maximum number of survivors lies between nd − b(c + 1) and nd − b(c + 1) + 5(n − 1). The upper bound tracks runs of vertices cut off from shortest paths and counts later ignitions along return paths.</p><p>For a uniformly chosen source, the optimal expected fraction saved differs from 5/8 by at most 7/n. This proves the finite square grid conjecture of Gavenčiak, Kratochvíl and Prałat.</p>",
+  "keywords": ["firefighter problem", "surviving rate", "square grid", "graph theory"],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/finite-square-grid-firefighter-surviving-rate",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
