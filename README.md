@@ -2,7 +2,7 @@
 
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
-December 28, 2026 · [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Repository](https://github.com/zxcipo753/finite-square-grid-firefighter-surviving-rate)
+December 28, 2026 · [Concept DOI](https://doi.org/10.5281/zenodo.25695187) · [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Repository](https://github.com/zxcipo753/finite-square-grid-firefighter-surviving-rate)
 
 ## Result
 
@@ -18,14 +18,14 @@ Section 3.2 gives an example in which counting every vertex missed by shortest p
 
 ## Reproducing the checks
 
-Run the integrity check on the original files before rebuilding the PDF. The manifest covers the five public files other than the manifest itself. It omits the hidden Zenodo metadata file.
+Run the integrity check on the original files before rebuilding the PDF. The manifest covers the six public files (including the Lean 4 companion archive) other than the manifest itself. It omits the hidden Zenodo metadata file.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
 python3 -IB -W error verify.py
 ```
 
-The verifier uses the Python 3 standard library and requires assertions. Its source comments refer to the original proof notes. All tests are self-contained. The corresponding argument and example appear in the manuscript, with equations (1)–(13) numbered as in the notes.
+The verifier uses the Python 3 standard library and requires assertions. All tests are self-contained and correspond directly to the argument, example, and equations (1)–(13) in the manuscript.
 
 | Grid side | Exact optimal surviving rate | Legal prefixes of length $n-1$ over source representatives |
 | --- | --- | ---: |
@@ -41,3 +41,7 @@ To rebuild the paper with Tectonic, run the following command in this directory.
 ```sh
 tectonic main.tex
 ```
+
+## Lean 4 formalization (end-to-end)
+
+Version `1.0.1` adds the end-to-end Lean 4 companion archive `firefighter-5-8-lean4-v101.tar.gz` (all seven numbered results formalized unconditionally across 20 audited root declarations without custom axioms, verified across four independent kernel gates; see `README.md` and `SCOPE.md` inside the archive).

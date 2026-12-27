@@ -1,4 +1,4 @@
-"""Finite tests for PROOF.md, using only the Python standard library.
+"""Finite tests for the finite square grid firefighter proof, using only the Python standard library.
 
 All calculations below are integer or rational. No search result is used to
 infer the asymptotic bound. Run with assertions enabled.
