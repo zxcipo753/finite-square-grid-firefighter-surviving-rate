@@ -1,0 +1,259 @@
+version: v0.4
+project:
+  name: "The Asymptotic Surviving Rate of the Finite Square Grid is 5/8"
+  description: >-
+    One vertex ignites on a finite n × n square grid. A firefighter who knows
+    the source may permanently protect at most one unburnt vertex before
+    each simultaneous spread. For every n ≥ 2 and every source o with ordered
+    side distances a ≤ b ≤ c ≤ d in edges, the maximum number S(o) of sites
+    that never burn lies between B = nd − b(c + 1) and B + 5(n−1).
+    The uniform mean of the separately optimized fractions is
+    ρ(n) = (∑ₒ S(o))/n⁴. For every n ≥ 2, |ρ(n) − 5/8| ≤ 7/n, so ρ(n)
+    tends to 5/8. The upper bound discounts sites missed on shortest paths
+    that burn later along return paths. Lean covers all seven numbered
+    results with no cap on n and no unproved tail. Sharp error constants
+    and convergence of n(ρ(n) − 5/8) remain undetermined here. Hexagonal
+    and triangular grids and the searches in verify.py are outside Lean.
+  authors:
+    - name: Peiwei Wu
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  responsible_maintainers:
+    - Qian Peng
+  license: MIT
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C57, 05C35]
+
+sources:
+  - type: paper
+    title: "The Asymptotic Surviving Rate of the Finite Square Grid is 5/8"
+    authors: [Peiwei Wu, Qian Peng]
+    id: "doi:10.5281/zenodo.25696858"
+    location: "Zenodo v1.0.1, 28 December 2026, §§1–7, https://doi.org/10.5281/zenodo.25696858"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1, both parts of Corollary 2 and Lemmas 3–7. Lean replaces the
+      continuous averaging argument with finite sums for both parities of n.
+      The concept DOI is 10.5281/zenodo.25695187. The v1.0.1 manuscript
+      matches the companion's recorded SHA-256 for main.tex,
+      743c0a6df8219eb1b70b47ff2e9b7907e64129b57eeb716956302c61fae86909.
+  - type: paper
+    title: "Firefighting on square, hexagonal, and triangular grids"
+    authors: [Tomáš Gavenčiak, Jan Kratochvíl, Paweł Prałat]
+    id: "doi:10.1016/j.disc.2014.06.020"
+    location: "Discrete Mathematics 337 (2014), 142–155. See arXiv:1305.7076, Theorem 1, Conjecture 2 and §§2.1–2.2."
+    relationship: adapts
+    note: >-
+      For one firefighter on the finite square grid with a uniform source,
+      Theorem 1 bounds the rate between 5/8 + o(1) and 67243/105300 + o(1).
+      Grid.wall_lower implements Wu and Peng's adaptation of the §2.1 wall.
+      Their upper bound counts later ignitions as well as the distance-layer
+      losses. Grid.rate_limit gives the limit in Conjecture 2. No result
+      or conjecture from the earlier paper is assumed.
+
+related_formalizations:
+  - id: "https://zenodo.org/records/25696858/files/firefighter-5-8-lean4-v101.tar.gz"
+    relationship: builds-on
+    note: >-
+      The v1.0.1 companion supplies Grid.lean and the 21 modules under Grid.
+      Only Grid/Game.lean and Grid/Run.lean differ in this library. They
+      name the former inline proofs sourceBoard_ok and firstGap_exists.
+      The comparison selects the companion's 20 export roots plus these
+      two proofs and the existing idle and outcome_mem lemmas. This project
+      adds GridChallenge, GridSolution and the comparison configuration.
+
+status:
+  scope: >-
+    The 24 theorems in comparator.json comprise eight statements of the
+    seven numbered results (two for Corollary 2), twelve supporting results
+    and four witnesses used in definitions. No definitions are selected
+    separately. All have bodies. The proof library and GridSolution have
+    zero placeholders. The 24 placeholders belong to GridChallenge alone.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  challenge_sorry_count: 24
+  axioms: [propext, Classical.choice, Quot.sound]
+  custom_axioms: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        The companion credits Antigravity and Codex with proof exploration,
+        Lean 4 formalization, verification scripting and manuscript drafting.
+        It does not specify the underlying model versions.
+    - method: agent
+      tool_setup: >-
+        Codex prepared the comparison modules, build configuration, metadata
+        and documentation and compared the statements, definitions and
+        proof account with the manuscript and proof library.
+  notes: >-
+    Peiwei Wu and Qian Peng directed the research, shaped the proof strategy
+    and reviewed and revised the manuscript and formalization scope.
+
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    The authors reviewed the manuscript and formalization scope. Codex
+    checked the correspondence of the 24 targets with the informal account.
+    The reported 2026-12-28 Colab High-RAM Linux run passed lake --wfail
+    build and lake build GridChallenge. The 6-kernel Comparator PASS
+    (exit 0) used lake comparator --inadvisably-no-sandbox --config
+    comparator.json --paranoid. The Solution had zero sorry placeholders
+    and used only the permitted axioms propext, Quot.sound and Classical.choice.
+    These project checks imply no independent human peer review, Palomar
+    submission, approval or registration.
+
+fidelity:
+  divergences: >-
+    The finite game uses centered integer coordinates and positive round
+    stamps with zero for no protection. No cutoff is imposed on survival
+    time or grid size. Lemma 3 expresses separation by clear gaps on arcs.
+    Lemmas 5 and 6 clear positive denominators. Lemma 7 uses zero-based
+    indices and counts the signed local column +x_j only. It allows any
+    strictly increasing free columns with the required right margins.
+    The proof uses the rightmost columns to bound losses, an upper bound
+    for the two far corners and a discrete average.
+  limitations: >-
+    The bounds 5(n-1) and 7/n are proved for every n ≥ 2. Convergence to 5/8
+    leaves no unproved tail and makes no assertion of eventual equality.
+    Sharpness, a limit for the rescaled error, the example in §3.2, separate
+    corner and center limits, hexagonal and triangular grids, and the
+    exhaustive small-grid searches in verify.py lie outside the formal claims.
+    Novelty and priority have not been assessed.
+
+alignment:
+  namespace: Grid
+  statements:
+    - source: "Theorem 1, §§1 and 7 (main.tex 65–70, 580–590)"
+      lean: Grid.pointwise
+      module: Grid.Pointwise
+      status: proved
+      note: "For every n ≥ 2 and each known source o, B ≤ S(o) ≤ B + 5(n−1) in integers, with B = nd − b(c+1)."
+    - source: "Corollary 2, finite estimate (main.tex 72–75, 592–611)"
+      lean: Grid.rate_bound
+      module: Grid.Rate
+      status: proved
+      note: "For every n ≥ 2, the sum of the n² separate source optima divided by n⁴ differs from 5/8 by at most 7/n."
+    - source: "Corollary 2, limit (main.tex 72–75, 609–611)"
+      lean: Grid.rate_limit
+      module: Grid.Rate
+      status: proved
+      note: "The real uniform mean tends to 5/8 along all natural sizes. The proved estimate for every n ≥ 2 suffices."
+    - source: "Lemma 3, §3.1, (1) (main.tex 168–220)"
+      lean: Grid.lemma3
+      module: Grid.Results
+      status: proved
+      note: "For legal play at any radius, clear gaps and disjoint prefixes separate the axes. The shadow identity and detached-run tests include radius zero."
+    - source: "Lemma 4, §4, (2) (main.tex 250–292)"
+      lean: Grid.lemma4
+      module: Grid.Results
+      status: proved
+      note: "For legal play through radius N, all four clipping bounds, including the minimum over eight arms and both consequences of excess greater than one."
+    - source: "Lemma 5, §4.2, (5) (main.tex 325–364)"
+      lean: Grid.late
+      module: Grid.Transition
+      status: proved
+      note: "Multiply by four. A legal play and the two tests at d ≤ T ≤ N suffice, including an empty late sum."
+    - source: "Lemma 6, §5, (6)–(7) (main.tex 366–407)"
+      lean: Grid.rank
+      module: Grid.Transition
+      status: proved
+      note: "Any legal play and cutoff T. The final K is fixed throughout and the consequences are scaled by two and four."
+    - source: "Lemma 7, §6.3, (12)–(13) (main.tex 501–544)"
+      lean: Grid.lemma7
+      module: Grid.Results
+      status: proved
+      note: >-
+        For legal play, d ≤ T < N, Z_i(T) = T−d and natural J = N−T−L−1
+        in integers, take strictly increasing free columns with x_j + (J−j) ≤ D_i.
+        Lean index j < J corresponds to paper index j+1. At least y_j
+        shadowed board sites of radius at most N in signed local column +x_j
+        burn by T, and the sum of the tested heights y_j is at most X.
+    - source: "§2, normalization (main.tex 58–63, 105–107)"
+      lean: Grid.coordinate_change
+      module: Grid.Coordinates
+      status: proved
+      note: "For each source the coordinate bijection maps it to zero and preserves and reflects grid edges."
+    - source: "§3, shortest paths (main.tex 153–160)"
+      lean: Grid.earliest
+      module: Grid.Results
+      status: proved
+      note: "On-board clearance is equivalent to burning at the site’s radius. No legality hypothesis is needed."
+    - source: "§2, wall (main.tex 109–126)"
+      lean: Grid.wall_lower
+      module: Grid.Wall
+      status: proved
+      note: "For every centered board the maximum is at least B. The proof constructs a scheduled wall."
+    - source: "§7, proof of Theorem 1 (main.tex 580–590)"
+      lean: Grid.upper
+      module: Grid.Pointwise
+      status: proved
+      note: "Every legal play saves at most B + 5N."
+    - source: "§§2 and 7, centered bound (main.tex 105–107, 580–590)"
+      lean: Grid.pointwise_board
+      module: Grid.Pointwise
+      status: proved
+      note: "Both inequalities for every Board, including the singleton board."
+    - source: "§1, maximum over plans (main.tex 38–50)"
+      lean: Grid.attained
+      module: Grid.Game
+      status: proved
+      note: "The maximum is realized by a legal plan on each board."
+    - source: "§4.1, cutoff before (3) (main.tex 294–307)"
+      lean: Grid.transition
+      module: Grid.Transition
+      status: proved
+      note: "For every legal play some d ≤ T ≤ N passes both tests at all radii through T. If T < N, at least one fails at T + 1."
+    - source: "§6.2, column choice and right margin in (11) (main.tex 475–499)"
+      lean: Grid.select_columns
+      module: Grid.Columns
+      status: proved
+      note: "For legal play with Z_i(T) = T−d and natural J = N−T−L−1 in integers, the rightmost J free columns exist in increasing order with J−1−j free successors and x_j + (J−j) ≤ D_i."
+    - source: "§§5–6, (8) (main.tex 409–426, 565–576)"
+      lean: Grid.target
+      module: Grid.Return
+      status: proved
+      note: "For legal play with d ≤ T < N, both tests at T and failure at T+1 give (w−L)₊² + H² ≤ 4(X+C) + 8N."
+    - source: "§6.3, sum in (13) (main.tex 511–516, 537–544)"
+      lean: Grid.burn
+      module: Grid.Burn
+      status: proved
+      note: "For legal play, T ≤ N and q+1 ≤ a, the sum of heights is at most X for any injective family of free columns +x_j satisfying the height, time and arm tests of Grid.burn_column."
+    - source: "§6.3, column argument (main.tex 517–543)"
+      lean: Grid.burn_column
+      module: Grid.Burn
+      status: proved
+      note: >-
+        For legal play, T ≤ N, free x, q+1 ≤ a, y ≤ a, x+q+1+y ≤ T and
+        z < P_i(x+z−1) for every natural z < y, at least y shadowed board
+        sites of radius at most N in signed local column +x burn by T.
+    - source: "§7, alternative to the continuous average (main.tex 592–611)"
+      lean: Grid.base_average
+      module: Grid.Average
+      status: proved
+      note: "For n ≥ 2 the normalized mean of B lies between 5/8 − 2/n and 5/8 by exact finite counting."
+    - source: "§1, idling (main.tex 38–44), witness for optimum"
+      lean: Grid.idle
+      module: Grid.Game
+      status: proved
+      note: "On every board the plan assigning zero to every site is legal."
+    - source: "§1, attainable counts (main.tex 42–50), witness for optimum"
+      lean: Grid.outcome_mem
+      module: Grid.Game
+      status: proved
+      note: "Each legal plan's saved cardinality belongs to outcomes. Applied to idle, this proves nonemptiness."
+    - source: "§§1–2, ordered distances (main.tex 58–63, 105–107), witness for sourceBoard"
+      lean: Grid.sourceBoard_ok
+      module: Grid.Game
+      status: proved
+      note: "For any source, the sorted folded distances a and b satisfy a ≤ b ≤ N−b ≤ N−a and a+(N−a) = b+(N−b)."
+    - source: "Lean witness for firstGap, used for prefixes and tests (main.tex 207–213, 296–301, 503–509)"
+      lean: Grid.firstGap_exists
+      module: Grid.Run
+      status: proved
+      note: "For any predicate s on naturals and cutoff t, some j exceeds t or fails s. The witness t+1 suffices. Nat.find supplies minimality in firstGap."

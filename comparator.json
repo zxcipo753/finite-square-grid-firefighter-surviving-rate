@@ -1,0 +1,35 @@
+{
+  "challenge_module": "GridChallenge",
+  "solution_module": "GridSolution",
+  "theorem_names": [
+    "Grid.pointwise",
+    "Grid.rate_bound",
+    "Grid.rate_limit",
+    "Grid.lemma3",
+    "Grid.lemma4",
+    "Grid.late",
+    "Grid.rank",
+    "Grid.lemma7",
+    "Grid.coordinate_change",
+    "Grid.earliest",
+    "Grid.wall_lower",
+    "Grid.upper",
+    "Grid.pointwise_board",
+    "Grid.attained",
+    "Grid.transition",
+    "Grid.select_columns",
+    "Grid.target",
+    "Grid.burn",
+    "Grid.burn_column",
+    "Grid.base_average",
+    "Grid.idle",
+    "Grid.outcome_mem",
+    "Grid.sourceBoard_ok",
+    "Grid.firstGap_exists"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
