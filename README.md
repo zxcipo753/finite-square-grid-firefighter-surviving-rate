@@ -1,47 +1,54 @@
-# The Asymptotic Surviving Rate of the Finite Square Grid is 5/8
+# The Exact Surviving Rate of Finite Square Grids
 
-[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
+Peiwei Wu and Qian Peng  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
-December 28, 2026 · [Concept DOI](https://doi.org/10.5281/zenodo.25695187) · [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Repository](https://github.com/zxcipo753/finite-square-grid-firefighter-surviving-rate)
+December 28, 2026; expanded December 30, 2026
 
-## Result
+[Manuscript](main.pdf) · [Manuscript source](main.tex) · [Finite checks](verify.py) · [Repository](https://github.com/zxcipo753/finite-square-grid-firefighter-surviving-rate) · [Concept DOI](https://doi.org/10.5281/zenodo.25695187)
 
-One vertex ignites on the $n\times n$ square grid. Before each spread, one firefighter can permanently protect one unburnt vertex. For a known source $o$, let $S(o)$ be the maximum number of vertices that never burn, including protected vertices. If the distances in edges from $o$ to the sides are $a\le b\le c\le d$, then for $n\ge 2$,
+The [archived preprint and Lean companion](https://doi.org/10.5281/zenodo.25696858) appeared under the title *The Asymptotic Surviving Rate of the Finite Square Grid is 5/8*. The exact formulas below are proved in the present manuscript. The linked deposit covers the earlier asymptotic result.
 
-$$
-nd-b(c+1) \le S(o) \le nd-b(c+1)+5(n-1).
-$$
+## Results
 
-Averaging the optimum over a uniform source gives $|\rho(P_n\square P_n)-5/8|\le 7/n$. This proves [Conjecture 2 of Gavenčiak, Kratochvíl and Prałat](https://arxiv.org/abs/1305.7076). The estimate does not determine the sharp error constant or cover hexagonal or triangular grids.
+A fire starts at a known vertex of the Cartesian product of two paths. Before each spread, one firefighter may permanently protect one unburnt vertex. For a source $o$ at ordered side distances $a\le b\le c\le d$ on an $n\times n$ grid, $n\ge2$, the maximum number saved is
 
-Section 3.2 gives an example in which counting every vertex missed by shortest paths overestimates the wall count by a quadratic term. Sections 4–6 bound this excess by tracking losses on successive layers and counting vertices that burn along longer paths.
+$$S(o)=nd-bc.$$
 
-## Reproducing the checks
+Thus the wall in [Wang and Moeller, Algorithm 2.1](https://combinatorialpress.com/jcmcc-articles/volume-041/fire-control-on-graphs/) is optimal for every source, answering [Finbow and MacGillivray, Problem 14](https://ajc.maths.uq.edu.au/pdf/43/ajc_v43_p057.pdf#page=18). For a uniformly random source the optimal expected fraction saved is
 
-Run the integrity check on the original files before rebuilding the PDF. The manifest covers the six public files (including the Lean 4 companion archive) other than the manifest itself. It omits the hidden Zenodo metadata file.
+$$\rho(P_n\square P_n)=\frac58-\frac{1}{2n^2}-\frac{\mathbf{1}_{\{n\ \mathrm{odd}\}}}{8n^4}.$$
+
+The limiting surviving rate is $5/8$. At a central vertex of either a $2k\times 2k$ or a $(2k+1)\times(2k+1)$ grid, exactly $k(k+1)$ vertices can be saved. These results settle [Conjectures 2 and 8 of Gavenčiak, Kratochvíl and Prałat](https://doi.org/10.1016/j.disc.2014.06.020).
+
+Sections 3–6 explain why a count based on shortest paths alone can be too large by a quadratic term. An interval missed by all shortest paths either loses sites as it propagates or permits later arrivals along columns. The proof counts the protections that could prevent those arrivals.
+
+Section 8 gives exact pointwise and mean values for $n\times(n+r)$ grids, $n\ge2$ and $r=1,2$. It also characterizes when the specified wall across the shorter side followed by idling is optimal on a nonsquare rectangle. The rectangular notation pairs opposite sides by direction. When the two farthest sides are tied, orient the longer dimension horizontally for the pointwise formula.
+
+## Scope of the Lean 4 archive
+
+[The original companion](firefighter-5-8-lean4-v101.tar.gz) is preserved byte for byte. The source digest in its `verification.json` and the numbered results in its `SCOPE.md` refer to the archived manuscript. For $B=nd-b(c+1)$ it proves
+
+$$ B\le S(o)\le B+5(n-1),\qquad |\rho(P_n\square P_n)-5/8|\le 7/n,\qquad \lim_{n\to\infty}\rho(P_n\square P_n)=5/8.$$
+
+The development covers the legal game, maximization, estimates on whole diamonds and a return argument with linear slack. The exact count, exact averages, strengthened deficit and return estimates, and rectangle results are proved analytically in `main.tex`. The archive contains its own instructions, statements, dependencies and replay records.
+
+## Reproduction
+
+The bibliography is embedded in `main.tex`. Check the distributed files before rebuilding. The Python program uses only the standard library and requires assertions.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 -IB -W error verify.py
-```
-
-The verifier uses the Python 3 standard library and requires assertions. All tests are self-contained and correspond directly to the argument, example, and equations (1)–(13) in the manuscript.
-
-| Grid side | Exact optimal surviving rate | Legal prefixes of length $n-1$ over source representatives |
-| --- | --- | ---: |
-| 2 | $1/2$ | 4 |
-| 3 | $46/81$ | 147 |
-| 4 | $19/32$ | 4,617 |
-| 5 | $378/625$ | Not enumerated |
-
-The exact search optimizes over burning and protected sets. A separate simulation checks 6,438 plays, including the prefixes above extended by idling, wall schedules through $n=23$, the example for $2\le k\le12$, and constructed and seeded tests. It checks 356 plays in the return-path case. The count $L$ in Section 4.1 includes early protections beyond radius $N=n-1$, matching the script. The arithmetic tests check the comparison identity and the discrete average of the wall bound through $n=101$, and evaluate the limiting integral with rational arithmetic. The general proof is analytic.
-
-To rebuild the paper with Tectonic, run the following command in this directory. The bibliography is embedded in the source. A fresh build may change the PDF checksum.
-
-```sh
+python3 -B -W error verify.py
 tectonic main.tex
 ```
 
-## Lean 4 formalization (end-to-end)
+The independent game search uses burning and protected sets. It optimizes every source up to symmetry on the following boards, with the longer side listed first.
 
-Version `1.0.1` adds the end-to-end Lean 4 companion archive `firefighter-5-8-lean4-v101.tar.gz` (all seven numbered results formalized unconditionally across 20 audited root declarations without custom axioms, verified across four independent kernel gates; see `README.md` and `SCOPE.md` inside the archive).
+| Square | Optimal mean | Legal prefixes through round $n-1$ up to source symmetry |
+| --- | --- | ---: |
+| $2\times2$ | $1/2$ | 4 |
+| $3\times3$ | $46/81$ | 147 |
+| $4\times4$ | $19/32$ | 4,617 |
+| $5\times5$ | $378/625$ | Not enumerated |
+
+The rectangular searches cover $3\times2$, $4\times3$, $5\times4$, $4\times2$, $5\times3$, $6\times4$, $5\times2$, $6\times3$, $7\times2$ and $7\times3$. The square simulations check 6,438 plays, including the above prefixes extended by idling, walls through $n=23$, the example from Section 3.2 and selected longer plays. The arithmetic tests sum the predicted pointwise values for all three shapes through $n=101$. None of these finite tests is a premise of the proofs.

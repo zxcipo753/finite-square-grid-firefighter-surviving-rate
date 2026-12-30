@@ -2,43 +2,50 @@
 \usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Asymptotic Surviving Rate of the Finite Square Grid is 5/8},
+\hypersetup{pdftitle={The Exact Surviving Rate of Finite Square Grids},
   pdfauthor={Peiwei Wu and Qian Peng}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\G}{G_n}
 \newcommand{\C}{\mathcal C}
-\newcommand{\E}{\mathbb E}
+\newcommand{\Ex}{\mathcal E}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\one}{\mathbf 1}
-\newcommand{\gkp}{Gaven\v{c}iak, Kratochv\'{\i}l and Pra{\l}at}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \clubpenalty=10000
 \widowpenalty=10000
-\title{\bfseries The Asymptotic Surviving Rate of the\\Finite Square Grid is 5/8}
+\title{\bfseries The Exact Surviving Rate of Finite Square Grids}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 28, 2026}
+\date{December 28, 2026; expanded December 30, 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-One firefighter protects one vertex before each spread of a fire on the
-$n\times n$ square grid. We prove that the optimal expected fraction saved
-from a uniformly chosen source is $5/8+O(1/n)$, resolving a conjecture of
-\gkp. For a source at ordered distances $a\le b\le c\le d$ from the sides,
-the maximum number saved lies between $nd-b(c+1)$ and $nd-b(c+1)+5(n-1)$.
-The upper bound tracks intervals cut off from shortest paths and counts
-vertices in those intervals that the fire reaches by a longer route.
+For every $n\ge2$ and every source on the $n\times n$ square grid,
+the maximum number of vertices that one firefighter can save is $nd-bc$,
+where $a\le b\le c\le d$ are the distances from the source to the four
+sides. The firefighter knows the source and may protect one vertex
+before each spread. For a uniform source the
+optimal expected fraction saved is
+$5/8-1/(2n^2)$ for even $n$ and $5/8-1/(2n^2)-1/(8n^4)$ for odd $n$.
+These formulas establish the optimality of the wall proposed by Wang
+and Moeller and settle the finite square grid conjectures of
+Gaven\v{c}iak, Kratochv\'{\i}l and Pra{\l}at. We also determine the
+optimum on $n\times(n+r)$ grids for $n\ge2$ and $r=1,2$.
+The upper bound tracks how
+intervals cut off from shortest paths shrink and how the fire
+re-enters them along longer paths.
 \end{abstract}
 
 \section{Introduction}
 
 A fire starts at a known vertex $o$ of $\G=P_n\square P_n$, the Cartesian
 product of two paths on $n$ vertices. At time zero only $o$ burns. In each
-round $t=1,2,\ldots$, the firefighter may permanently protect one unburnt
-vertex. The fire then spreads simultaneously from all burning vertices to
+round $t=1,2,\ldots$, the firefighter may permanently protect one vertex
+that is neither burning nor already protected. The fire then spreads
+simultaneously from all burning vertices to
 all their unprotected neighbours. Burning is permanent. A vertex survives
 if it never burns, whether protected or not. Idling is harmless to allow,
 since adding a protection can only reduce the fire.
@@ -47,13 +54,7 @@ Let $S(o)$ be the maximum number saved. For a uniform source the \emph{surviving
 \[
   \rho(\G)=\frac{1}{n^2}\sum_{o\in V(\G)}\frac{S(o)}{n^2}.
 \]
-Thus the firefighter can adapt the strategy to the source. In 2013,
-\gkp{} \cite[Theorem~1 and Conjecture~2]{GKP} proved
-\[
-  \frac58+o(1)\le \rho(\G)\le \frac{67243}{105300}+o(1)
-\]
-and conjectured that the lower bound gives the limit. We prove a uniform
-estimate before averaging.
+The optimum is taken separately for each source.
 
 Write $N=n-1$. Order the distances from $o$ to the four sides, in edges, as
 \[
@@ -62,79 +63,115 @@ Write $N=n-1$. Order the distances from $o$ to the four sides, in edges, as
 Indeed, opposite distances sum to $N$, and the smaller distance in each
 pair is at most $N/2$.
 
+In 2002 Wang and Moeller \cite[Algorithm~2.1]{WM} gave a strategy
+that saves $nd-bc$ vertices and proposed that it is optimal. The
+firefighter starts next to the source and builds a wall towards
+the two transverse sides. In the authors' row and column coordinates
+the source is $(b+1,a+1)$. MacGillivray and Wang
+\cite[Theorem~5.5 and Corollary~5.7]{MW} proved optimality for
+$a=0,1$. Finbow and MacGillivray \cite[Proposition~5.1 and
+Problem~14]{FM} asked whether the wall is optimal throughout the
+square. We answer this question affirmatively.
+
 \begin{theorem}\label{thm:point}
 For every $n\ge2$ and every source $o$ in $\G$,
 \[
-   nd-b(c+1)\ \le\ S(o)\ \le\ nd-b(c+1)+5(n-1).
+                          S(o)=nd-bc .
 \]
 \end{theorem}
 
+For a uniform source, Gaven\v{c}iak, Kratochv\'{\i}l and Pra{\l}at
+\cite[Theorem~1 and Conjecture~2]{GKP} proved
+\[
+  \frac58+o(1)\le \rho(\G)\le \frac{67243}{105300}+o(1)
+\]
+and conjectured that the limit is $5/8$. The exact average approaches
+this limit from below.
+
 \begin{corollary}\label{cor:rate}
-For $n\ge2$ we have $|\rho(\G)-5/8|\le 7/n$. In particular,
-$\lim_{n\to\infty}\rho(\G)=5/8$.
+For every $n\ge2$,
+\[
+       \rho(\G)=\frac58-\frac{1}{2n^2}
+                    -\frac{\one_{\{n\ \mathrm{odd}\}}}{8n^4}.
+\]
+In particular, $\lim_{n\to\infty}\rho(\G)=5/8$.
 \end{corollary}
 
-The location of the source matters even in the limit. At a corner the
-fraction saved tends to one. At a central vertex all four distances are
-$n/2+O(1)$, so the fraction tends to $1/4$, as predicted in
+At a corner the firefighter saves $n(n-1)$ vertices. At a central vertex
+of either a $2k$ by $2k$ or a $(2k+1)$ by $(2k+1)$ grid the number is
+$k(k+1)$. Thus the central fraction tends to $1/4$, as conjectured in
 \cite[Conjecture~8]{GKP}.
+The argument extends to $n$ by $n+r$ grids for $n\ge2$ and $r=1,2$.
+When $r=2$ the rate is above $5/8$ for $n\ge3$. For every nonsquare
+rectangle with both sides of length at least two we also determine when
+building the wall of Section~\ref{sec:wall} across the shorter side
+and then idling is optimal (Corollary~\ref{cor:rect}).
 
-The distance-layer bound of \cite[Lemma~7]{GKP} allows at most $t$ vertices
-at distance $t$ to remain unburnt at time $t$. Near the boundary, many
-different arrangements can attain or approach this bound on a single layer.
-The difficulty is to determine how much of one such arrangement can persist
-on later layers. Even the exact number of vertices missed at their first
-possible burning time can overestimate survival by order $n^2$, as we show
-in Section~\ref{sec:example}.
+\paragraph{Why the upper bound needs two arrival times.}
+MacGillivray and Wang \cite[Lemma~5.1]{MW} bounded the number of
+vertices still unburnt at time $t$ on the layer of radius $t$ for
+$t\le d$, accounting for protections placed ahead of the fire.
+The bound of $t$ such vertices holds at every radius
+\cite[Lemma~7]{GKP}. The wall attains this bound until the diamond of
+radius $t$ crosses the farthest side. After that, it matters where on
+the diamond the unburnt vertices lie. Even an exact count of the
+vertices missed by all shortest paths can exceed the optimum by order
+$n^2$ (Section~\ref{sec:example}).
 
-\subsection*{Proof Overview}
-\noindent
-A wall built one row at a time gives the lower bound.\\
-For the upper bound, follow the fire along shortest paths from its source.\\
-The vertices it misses form runs on successive diamond-shaped layers.\\
-A run touching an axis can persist, while every other run loses a vertex.\\
-Once a layer crosses the boundary, the grid cuts off parts of these runs.\\
-An excess of two or more over our comparison count requires off-axis runs.\\
-Their losses limit the total excess, but a long run on one axis can remain.\\
-The fire can enter this run from below and burn back along many columns.\\
-Each shortfall in these burns corresponds to a deficit on a distinct layer.\\
-Together the deficits and the later burns leave only a linear error.
+We follow the intervals missed by shortest paths on successive diamonds.
+An interval touching an axis can persist, but one away from the axes
+loses a site at every step. This loss bounds the total excess on the
+outer layers in terms of two elementary quadratic sums. A deficit on
+earlier layers pays for one sum. For the other we find columns along
+which the fire turns back into a long interval. If the interval formed
+too late for a column to contribute its share, we charge the shortfall
+to a distinct earlier layer. The timing is important. We allow two
+further rounds for the fire to turn, and count any protections used to
+block it against the budget for the outer layers.
 
 \section{A wall and a comparison by distance}\label{sec:wall}
 
 Translate $o$ to the origin and reflect or interchange the axes so that
 the board is the set of lattice points in
-$R=[-a,d]\times[-b,c]$. Put $B=nd-b(c+1)$.
+$R=[-a,d]\times[-b,c]$.
 
 \paragraph{The wall.}
-We adapt the wall of \cite[Section~2.1]{GKP}.
-In row $y$, protect $(g(y),y)$ if it belongs to the board, where
+We describe the wall of \cite[Algorithm~2.1]{WM} in our coordinates
+(see also \cite[Section~2.1]{GKP}). In each row $y$, protect
+$(g(y),y)$, where
 \[
-                    g(y)=1+\min(|y|,b).
+ g(-j)=j\quad(1\le j\le b),\qquad
+ g(j)=1+\min(j,b)\quad(0\le j\le c).
 \]
-Start with row zero in round one. For $1\le j\le b$ take rows $-j,j$ in
-rounds $2j,2j+1$, respectively. For $b<j\le c$ take row $j$ in round
-$1+b+j$. Idle if a scheduled site is absent. Each protection occurs by the
-Manhattan distance of its site, so it precedes any possible ignition there.
+Start in row zero. For $1\le j\le b$ take rows $-j,j$ in rounds
+$2j,2j+1$, respectively. For $b<j\le c$ take row $j$ in round
+$1+b+j$. Idle if a scheduled site is outside the board. Each scheduled
+round equals the Manhattan distance to its site. Thus every protection
+precedes any possible ignition there.
 
-On an edge, $x-g(y)$ changes by at most one. Any path from the origin
-to $x\ge g(y)$ must therefore visit the wall. This saves at least
+Along an edge, $x-g(y)$ changes by at most one. Every path from the
+origin to a vertex with $x\ge g(y)$ therefore meets the wall. Since
+$g(y)\le d+1$, the number of vertices on or beyond it is
 \[
-  \sum_{y=-b}^c\bigl(d-\min(|y|,b)\bigr)
-  =nd-2\sum_{j=1}^b j-b(c-b)=B
+  \sum_{y=-b}^c(d+1-g(y))
+  = nd-\sum_{j=1}^b(2j-1)-b(c-b)=nd-bc .
 \]
-vertices, proving the lower bound.
+The order in \cite[Strategy~5.4]{MW} and \cite[Proposition~5.1]{FM}
+interchanges the two sides within each pair of rounds. Equivalently,
+interchange $g(-j)$ and $g(j)$ simultaneously for all
+$1\le j\le b$ and take row $j$ first in each pair. This preserves the distances at the scheduled rounds,
+the unit bound on successive differences and the sum above.
 
 \paragraph{The comparison count.}
-The radius of $(x,y)$ is $|x|+|y|$. For $1\le t\le N$ compare the number
-of survivors at radius $t$ with
+The radius of $(x,y)$ is $|x|+|y|$. For $1\le t\le N$ put
 \[
-                  b_t=t-2(t-d)_+,\qquad z_+=\max(z,0).
+                 b_t=t-2(t-d)_+,\qquad z_+=\max(z,0).
 \]
-For $t>d$, start at $(t,0)$ and follow the diamond in either direction.
-The first $t-d$ sites in each direction lie outside the board, with
-$(t,0)$ counted twice. We shall allow every
-vertex beyond radius $N$ to survive. There are exactly
+We allow $b_t$ survivors on each layer up to radius $d$, and $b_t+1$ on each
+subsequent layer through $N$. Indeed, for $t>d$ the first $t-d$ sites
+in either direction from $(t,0)$ on the diamond lie outside the board,
+with $(t,0)$ counted twice. We also allow every vertex beyond radius
+$N$ to survive. There are exactly
 \[
                M=\frac{(c-a)(c-a+1)+(b-a)(b-a+1)}2
 \]
@@ -142,11 +179,12 @@ such vertices. Indeed, the corners on the left have radii at most $N$.
 At the right corners the excesses over $N$ are $c-a$ and $b-a$.
 An excess $p$ gives a triangle of inward offsets with sum less than $p$,
 hence $p(p+1)/2$ sites. Consequently
-\[
-       M+\sum_{t=1}^N b_t=M+\frac{N(N+1)}2-a(a+1)=B+b-a .
-\]
-It suffices to bound the total excess of survivors over $b_t$ through
-radius $N$ by $4N$.
+\begin{equation}\label{eq:budget}
+ M+\sum_{t=1}^N b_t+a
+ =M+\frac{N(N+1)}2-a(a+1)+a=nd-bc .
+\end{equation}
+The issue is to justify the allowance in total. It may fail on an
+individual layer.
 
 \section{Shortest paths on whole diamonds}\label{sec:shadows}
 
@@ -221,7 +259,7 @@ $A_t-P_i(t)$ are all nondecreasing.
 
 \subsection{Why some shadows must be discounted}\label{sec:example}
 
-Consider the central source in $[-4k,4k]^2$, where $k\ge2$. Protect
+Consider the central source in $[-4k,4k]^2$, where $k\ge8$. Protect
 $(1,y)$ for $y=0,\ldots,4k-1$ in order, then protect
 \[
                      (5k-j,-j),\qquad k\le j<2k,
@@ -230,14 +268,14 @@ in increasing order of $j$ and idle thereafter. The first sites are
 protected at their radii and the last $k$ all by round $5k$, their common
 radius. The upper right arm has size $t$ through radius $4k$. Thereafter
 its rows are $0,\ldots,4k-1$, of which the board retains $4k-s$ at
-radius $4k+s$ for $1\le s\le4k$. This alone gives exactly $\sum b_t=B$.
+radius $4k+s$ for $1\le s\le4k$. This gives $\sum_{t=1}^N b_t$ shadows.
 
 The last $k$ protections form a detached run below the axis. At radius
 $5k+i$, for $0\le i<k$, the two-parent rule leaves precisely the rows
 $-j$ with $k+i\le j<2k$ in this run. They all fit on the board, since
-$5k+i-j\le4k$. The run then disappears. Thus the shadow count exceeds
-$B$ by $k(k+1)/2$. A linear error bound requires information about the
-fire after its first possible arrival.
+$5k+i-j\le4k$. The run then disappears. The number of
+shadows therefore exceeds $nd-bc$ by $k(k+1)/2-4k$, by
+\eqref{eq:budget} with $a=4k$ and $M=0$.
 
 For a general play let $X$ count shadowed board sites of radii at most
 $N$ that eventually burn. Write
@@ -245,12 +283,15 @@ $N$ that eventually burn. Write
          e_t=\#\{\text{shadowed sites in }R\cap\Delta_t\}-b_t.
 \]
 The excess of survivors in these layers is exactly $\sum_{t=1}^N e_t-X$.
-We first bound the sum and then estimate $X$ where needed.
+By \eqref{eq:budget}, it suffices to prove
+\begin{equation}\label{eq:goal}
+             \sum_{t=1}^N e_t-X\le a .
+\end{equation}
 
 \section{The effect of the boundary}\label{sec:clip}
 
 Let $D_i$ be the side distance along arm $i$ and put $\eta_i=d-D_i$.
-If only one arm meets the board, we lose all rooted sites outside it and
+For $t>d$, if only one arm meets the board, we lose all rooted sites outside it and
 at least $t-D_i$ sites on the arm itself.
 
 To track both losses together with the cost of detached runs, define
@@ -291,159 +332,201 @@ as does the visible part of an arm. Hence $e_t>1$ requires contributions
 from at least two such pieces.
 \end{proof}
 
-\subsection{Choosing the transition layer}
+\subsection{The first failure}
 
-Starting at $d$, monitor the two inequalities
+The last two bounds in \eqref{eq:clip} are particularly useful while
 \[
-            t-d\le Z_t,\qquad 2(t-d)\le A_t+K_t.
+               t-d\le Z_t,\qquad 2(t-d)\le A_t+K_t .
 \]
-They hold at $d$. Let $T$ be the radius immediately preceding the first
-failure through $N$, or $N$ if neither fails. Through $T$ all three
-bounds in \eqref{eq:clip} are at most $1-Q_t-W_t$. Hence
+Both inequalities hold at $d$. Let $T$ immediately precede the first
+failure through $N$, with $T=N$ if there is no failure. Put $s=T-d$.
+By Lemma~\ref{lem:clip},
 \begin{equation}\label{eq:early}
-       \sum_{t=1}^T e_t\le T-\C,\qquad
+       \sum_{t=1}^T e_t\le s-\C,\qquad
        \C=\sum_{t=1}^T(Q_t+W_t).
 \end{equation}
-For $T=N$ this already suffices. Suppose henceforth that $T<N$ and put
+This proves \eqref{eq:goal} if $T=N$. For the rest of the proof suppose
+$T<N$ and write
 \[
- s=T-d,\qquad w=N-T=a-s,\qquad K=K_T,\qquad H=T-K-A_T .
+ w=N-T=a-s,\qquad \Ex=\sum_{t=T+1}^N(e_t-1).
 \]
-Here $w$ counts the remaining layers and $H=f_T+Q_T+W_T\ge0$ by
-\eqref{eq:runs}. Failure at $T+1$, integrality and monotonicity imply
-\begin{equation}\label{eq:failure}
-              Z_T=s\qquad\text{or}\qquad A_T+K\le 2s+1 .
+As $s+w=a$, our task is now to show
+\begin{equation}\label{eq:target}
+                       \Ex\le\C+X .
 \end{equation}
-We make no assumption about subsequent failures.
 
-Let $L$ count protections made through time $T$ other than effective
-protections of radius at most $N$. In particular, a protection beyond
-radius $N$ made by time $T$ counts towards $L$. For $T\le t\le N$ these
-$L$ moves and the $\sum_{r\le t}E_r$ effective protections of radii at
-most $t$ occupy disjoint rounds through time $t$. Thus $Q_t\ge L$
-throughout this range.
+Count the layers with a detached run \emph{through} $T$, including $T$
+itself. Thus set
+\[
+ K=K_{T+1},\qquad H=T-A_T-K,\qquad \delta=A_{T+1}+K-2s .
+\]
+By \eqref{eq:runs}, $H=f_T+Q_T+W_T-\one_{\{m_T>0\}}\ge0$.
+The inequalities at $T$, monotonicity and $d-s=w+d-a$ give
+\begin{equation}\label{eq:cut}
+ Z_{T+1}\ge s,\qquad \delta\ge0,\qquad
+ \delta\ge d-s-H\ge w-H .
+\end{equation}
+By the choice of $T$, either $Z_{T+1}=s$ or $\delta\le1$.
 
-\subsection{Total excess on the remaining layers}
+We shall use the integer maximum
+\[
+ \Phi(h)=\max_{j\in\Z}j(h-j)=\lfloor h^2/4\rfloor
+ \quad(h\in\Z_{\ge0}).
+\]
+Splitting into the two parities gives
+$\Phi(h)+\Phi(h+1)=h(h+1)/2$.
+
+\subsection{Excess after the first failure}
 
 \begin{lemma}\label{lem:late}
-The layers after $T$ satisfy
+Let $\lambda$ be a nonnegative integer such that $Q_t\ge\lambda$
+whenever $T<t\le N$ and $e_t>1$. Then
 \begin{equation}\label{eq:late}
-       \sum_{t=T+1}^N e_t
-       \le 2w+\frac{(w-L)_+^2}{4}+\frac{H^2}{4}.
+ \Ex\le \Phi((w-\lambda)_+)+\Phi((w+1-\delta)_+).
 \end{equation}
+If $\delta\ge1$, then $e_{T+1}\le1$. If in addition $Z_{T+1}>s$,
+then $\Ex\le w(w-1)/2$.
 \end{lemma}
 
 \begin{proof}
-Among these $w$ layers let $u$ count those with $e_t>1$ and one visible
-arm, $v$ those with $e_t>1$ and none, and $z=w-u-v$ the rest. Fix
-$t=T+j$ and denote the corresponding counts strictly between $T$ and $t$
-by $u',v',z'$, so $j=1+u'+v'+z'$. Lemma~\ref{lem:clip} gives
+Count the layers with $e_t>1$ and one visible arm by $u$, those with
+$e_t>1$ and no visible arm by $v$, and the rest by $z=w-u-v$.
+All layers in the last class have $e_t\le1$ by Lemma~\ref{lem:clip}.
+At $t=T+j$ let $u',v',z'$ be the three counts strictly between $T$
+and $t$. Thus $j=1+u'+v'+z'$. Each earlier layer in the first two
+classes costs at least one or two sites, respectively, on later layers.
+More precisely,
 \[
-        K_t-K+W_t-W_T=\sum_{r=T}^{t-1} m_r\ge u'+2v'.
+ (K_t-K)+W_t\ge\sum_{r=T+1}^{t-1}m_r\ge u'+2v'.
 \]
-This charges each detached run only on subsequent layers, even if it
-later joins a root.
+This holds even if a detached run subsequently joins a root.
 
-For a layer counted by $u$, use $Z_t\ge Z_T+K_t-K\ge s+K_t-K$
-in \eqref{eq:clip} to obtain
-\[
-         e_t\le j-u'-2v'-L=1+z'-v'-L\le z+1-L.
-\]
-For one counted by $v$, use $A_t\ge A_T$ and $2s-A_T-K=s-d+H$ to get
-\[
-   e_t\le 2j-u'-2v'-L+s-d+H\le 2z+u+2-L+s-d+H .
-\]
-All other layers have $e_t\le1$. Summing gives
+For a layer counted by $u$, use
+$Z_t\ge Z_{T+1}+K_t-K$ in \eqref{eq:clip}. For one counted by $v$,
+use $A_t\ge A_{T+1}$. We obtain
+\begin{equation}\label{eq:two}
+ e_t-1\le
+ \begin{cases}
+    z'-v'-(Z_{T+1}-s)-Q_t & \text{in the first class},\\
+    2z'+u'+1-\delta-Q_t & \text{in the second class}.
+ \end{cases}
+\end{equation}
+In particular $e_{T+1}\le1$ if $\delta\ge1$. Summing gives
 \begin{align*}
- \sum_{t=T+1}^N e_t
- &\le z+u(z+1-L)+v(2z+u+2-L+s-d+H)\\
- &=w+v+(w-z)(z-L)+v(w+s-d+H-v).
+ \Ex&\le u(z-\lambda)+v(2z+u+1-\delta-\lambda)\\
+    &=(w-z)(z-\lambda)+v(w+1-\delta-v).
 \end{align*}
-Now $w+s=a\le d$, so the last term is at most $v(H-v)\le H^2/4$.
-The other product is nonpositive if $L\ge w$ and otherwise at most
-$(w-L)^2/4$. Since $v\le w$, this proves \eqref{eq:late}.
+Maximizing each product separately gives \eqref{eq:late}, since a
+product with a negative sum of factors and a nonnegative first factor
+is nonpositive.
+
+Now let $\delta\ge1$ and $Z_{T+1}>s$. Then $\delta=1$ by the first
+failure, and the first layer is counted by $z$. The first class has
+$e_t-1\le z-1$. We claim that the second class and the first layer
+together contribute at most $v(2z+u-1)$. If $m_{T+1}>0$, this extra
+saving of one per second-class layer follows by including $m_{T+1}$
+in the sum of losses above, in addition to $u'+2v'$.
+If $m_{T+1}=0$, every arm satisfies
+\[
+ P_i(T+1)\le 2s+1+\eta_i-Z_{T+1}\le s+\eta_i .
+\]
+All these arms are invisible, and there are no detached runs. Thus
+$e_{T+1}-1=-b_{T+1}-1=-(d-s)\le-w\le-v$, proving the claim in
+this case too. It follows that
+\begin{align*}
+ \Ex&\le u(z-1)+v(2z+u-1)\\
+    &=(w-z)(z-1)+v(w-v)
+      \le\Phi(w-1)+\Phi(w)=w(w-1)/2 .
+\end{align*}
 \end{proof}
 
 \section{Deficits on the early layers}\label{sec:deficit}
 
-The two quadratic terms in \eqref{eq:late} are the only obstacles to a
-linear error. We first extract a lower bound on $\C$ that uses just the
-sizes of the rooted runs. For $0\le r<T$ define
+The quantities $Q_t$ can decrease when several protections become
+effective at the same radius. Instead of comparing consecutive values,
+we match each deficit to a layer without detached runs. For $0\le r\le T$
+put
 \[
-                        F_r=(r-A_r-K)_+ .
+                         F_r=(r-A_r-K)_+ .
 \]
-Here the same final value $K=K_T$ is used at every radius. This lets us
-compare $r$ with an earlier layer on which all shadows are rooted.
+The value $K=K_{T+1}$ is the same at every radius.
 
 \begin{lemma}\label{lem:rank}
 We have
 \begin{equation}\label{eq:rank}
-                       \C\ge\sum_{r=0}^{T-1} F_r .
-\end{equation}
-In particular,
-\begin{equation}\label{eq:sums}
-   \C\ge \frac{H(H-1)}2,\qquad
-   \sum_{r=0}^{T-1}\bigl(F_r-(T-r)\bigr)_+
-                       \ge \frac{H^2}{4}-\frac H2 .
+ \C\ge\sum_{r=0}^T F_r\ge \frac{H(H+1)}2,\qquad
+ \sum_{r=0}^T(F_r-(T-r))_+\ge \Phi(H+1).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Only $K<r<T$ need be considered in \eqref{eq:rank}. List in increasing
-order the positive indices $h<T$ for which $m_h=0$. Choose the entry
-of rank $r-K$. It exists and satisfies $h\le r$, since at most $K$
-indices through $r$ have a detached run. As $m_h=0$, its rank is
-$h-K_h$. Also $f_h=0$, so \eqref{eq:runs} gives
+For $K<r\le T$, take the entry of rank $r-K$ in the increasing list of
+positive indices $h\le T$ with $m_h=0$. It exists and satisfies $h\le r$
+since at most $K$ indices through $r$ have a detached run. Its rank
+is $h-K_h$. As $f_h=0$, \eqref{eq:runs} gives
 \[
-             Q_h+W_h=r-K-A_h\ge r-K-A_r .
+               Q_h+W_h=r-K-A_h\ge r-K-A_r .
 \]
 The left side is nonnegative and hence dominates $F_r$. Distinct $r$
-give distinct indices $h$. This proves \eqref{eq:rank} without requiring
-monotonicity of $Q_t$.
+use distinct indices, and $F_r=0$ for $r\le K$.
 
-Since $A_r\le A_T$, we have $F_r\ge(H-(T-r))_+$. Summing yields the
-first estimate in \eqref{eq:sums}. For the second, write $\ell=T-r$.
-The sum is at least $\sum_{\ell=1}^T(H-2\ell)_+$, equal to $p(p-1)$ for
-$H=2p$ and $p^2$ for $H=2p+1$, since $0\le H\le T$.
+By monotonicity of $A_r$, we have $F_{T-\ell}\ge(H-\ell)_+$.
+Summing over $0\le\ell\le T$ gives the triangular sum since $H\le T$.
+Subtracting $\ell$ before taking positive parts gives the other bound,
+as $\sum_{\ell=0}^T(H-2\ell)_+=\Phi(H+1)$.
 \end{proof}
 
-Our target is
-\begin{equation}\label{eq:target}
-             \C+X\ge \frac{(w-L)_+^2}{4}+\frac{H^2}{4}-2N .
+If $H\ge w$, Lemma~\ref{lem:late} with $\lambda=0$ gives
+$\Ex\le\Phi(w)+\Phi(w+1)\le\C$. If $H<w$, then $\delta\ge1$ by
+\eqref{eq:cut}. When $Z_{T+1}>s$, the first failure forces $\delta=1$
+and so $H\ge w-1$. The last bound in Lemma~\ref{lem:late} again gives
+$\Ex\le\C$. Thus only the case
+\begin{equation}\label{eq:remaining}
+                   H<w,\qquad Z_{T+1}=s
 \end{equation}
-If $H\ge w-1$, the first estimate in \eqref{eq:sums} suffices. Indeed,
-$w^2-H^2\le2N$ and $H\le N$, so
-\[
- \frac{(w-L)_+^2+H^2}{4}-\frac{H(H-1)}2
- \le\frac{w^2-H^2+2H}{4}\le N .
-\]
-The alternative $A_T+K\le2s+1$ in \eqref{eq:failure} implies
-$H\ge d-s-1\ge w-1$. We are left with
-\[
-                       Z_T=s,\qquad H<w-1.
-\]
-In this case a single arm is long enough to admit many paths back into
-its shadow. The second estimate in \eqref{eq:sums} will be used after
-accounting for the columns in which these paths are short.
+remains.
+
+Here $e_{T+1}\le1$. The first layer that can contribute a positive
+term to $\Ex$ is therefore $T+2$. Let $L$ count all protections made
+through round $T+2$ except effective protections of radius at most $N$.
+For $T+2\le t\le N$, these $L$ protections and the effective ones of
+radius at most $t$ occupy disjoint rounds through $t$. Hence $Q_t\ge L$.
+In particular, any early protection beyond radius $N$ is included in
+$L$. Setting $J=(w-L)_+$, we get from \eqref{eq:late} and
+$\delta\ge w-H$ that
+\begin{equation}\label{eq:need}
+                        \Ex\le\Phi(J)+\Phi(H+1).
+\end{equation}
+We will obtain $\Phi(J)$ from returns of the fire, allowing a
+shortfall up to $\sum_{r=0}^T\min(F_r,T-r)$.
+By Lemma~\ref{lem:rank}, at least $\Phi(H+1)$ of $\C$ remains unused.
+If $J\le1$, the first term vanishes and we are done, so suppose $J\ge2$.
 
 \section{Return paths through a rooted run}\label{sec:return}
 
-Choose an arm attaining the minimum in $Z_T$ and use its local coordinates
-throughout this section. Write $D=d-\eta$ for the distance to the right
-side. Both vertical side distances are at least $a$. At radius $r$ write
-$P_r$ for the chosen arm length, $q_r$ for the number of sites in the same
-run strictly below the axis, and $U_r$ for the size of all other rooted
-runs together. Each is nondecreasing and $A_r=P_r+q_r+U_r$. With $q=q_T$
-and $U=U_T$, the definitions of $Z_T$ and $H$ give
+Choose an arm attaining the minimum in $Z_{T+1}$ and use its local
+coordinates. Write $D=d-\eta$ for the distance to the right side.
+Both vertical side distances are at least $a$. Write $P_r$ for the
+chosen arm length, $q_r$ for the number of sites of its run strictly
+below the axis, and $U_r$ for the size of all other rooted runs together.
+When the axis site is clear, put $q_r=0$ and $U_r=A_r$.
+All three quantities are nondecreasing and $A_r=P_r+q_r+U_r$.
+
+At $T$ the expression for this arm in the minimum is at least $s$,
+and at $T+1$ it is exactly $s$. Thus $q_r,U_r,K_r$ are individually
+unchanged in this step. With $q=q_T=q_{T+1}$ and $U=U_T=U_{T+1}$,
 \begin{equation}\label{eq:arm}
-                s=q+U+K+\eta,\qquad P_T=d+\eta-H .
+            s=q+U+K+\eta,\qquad P_T=d+\eta-H .
 \end{equation}
 In particular $P_T>0$ since $H<w\le a\le d$, and $q+1\le s+1\le a$.
+The equality $q_{T+1}=q_T$ will let the fire enter even in the last
+column $x=D$.
 
 A path can reach a clear site below this run and then turn upwards.
-There are two obstacles. A protection below the axis may block the turn,
-and the upper part of the run may have formed too late. We first exclude
-columns with possible obstructions and then test how early the run reached
-each remaining column.
+A protection below the axis may block the turn, or the upper part of
+the run may have formed too late. We first exclude columns with
+possible obstructions and then test how early the run reached each
+remaining column.
 
 \subsection{Marks below the axis}
 
@@ -474,165 +557,302 @@ even when a row first joins the root by a merger.
 
 \subsection{Selecting columns}
 
-Delete from $1,\ldots,D-1$ all columns containing a mark or one of the
-$L$ protections counted at the transition. Set
+Delete from $1,\ldots,D$ every column containing a mark or any of
+the $L$ protections counted through round $T+2$. There are at least
+$J=w-L$ columns left, since \eqref{eq:arm} gives
 \[
-                     J=w-L-1,\qquad h_j=\min(j,J-j)
-                     \quad(1\le j\le J).
+                    D-q-L-J=d-a+U+K\ge0 .
 \]
-Since $L\le Q_T\le H<w-1$, we have $J\ge1$. There are enough columns,
-as \eqref{eq:arm} gives $D-1-q-L-J=d-a+U+K\ge0$. Take the
-\emph{rightmost} $J$ remaining columns, listed as $x_1^*<\cdots<x_J^*$.
-
-For $x=x_j^*$ let $\ell(x)=\#\{k:x_k<x\}$, counting marks by row even
-when their columns coincide. Then
+Take the \emph{rightmost} $J$ remaining columns, listed as
+$x_1^*<\cdots<x_J^*$. For $x=x_j^*$ put
+$\ell(x)=\#\{k:x_k<x\}$, counting marks by row even when their columns
+coincide. Then
 \begin{equation}\label{eq:columns}
-           D-x\ge J+1-j,\qquad x\ge j+U+K+\ell(x).
+        D-x\ge J-j,\qquad x\ge j+U+K+\ell(x).
 \end{equation}
-Indeed exactly $J-j$ remaining columns lie to the right of $x$, and at
-most $q-\ell(x)+L$ deleted columns lie there. This gives both the first
-bound and
-\[
-        x\ge D-1-J+j-q+\ell(x)-L=j+d-a+U+K+\ell(x).
-\]
-The first bound provides time for vertical spread. The second will
-control the effect of a late arrival of the arm.
+Indeed, exactly $J-j$ remaining columns lie to the right of $x$,
+and at most $q-\ell(x)+L$ deleted columns lie there. In particular
+$x\ge D-J+j-q+\ell(x)-L$.
 
 \subsection{How many sites burn in a column?}
 
-In column $x=x_j^*$, let $y_j$ be the first $y$ in $0,\ldots,h_j-1$
-for which
+Give column $x=x_j^*$ the target height
+\[
+                     h_j=\min(j-1,J+1-j).
+\]
+The two bounds in \eqref{eq:columns} explain this choice. The right
+margin gives $x+h_j\le D+1$, enough time for the fire to turn. The
+left margin will pay for any shortfall. Let $y_j$ be the first $y$
+in $0,\ldots,h_j-1$ for which
 \begin{equation}\label{eq:test}
                          P_{x+y-1}<y+1 .
 \end{equation}
-Set $y_j=h_j$ if there is no failure. The tested radii are in $[0,T-1]$,
-since $x\ge1$ and $x+h_j\le D-1\le T-1$ by \eqref{eq:columns}.
+Set $y_j=h_j$ if there is no failure. The tested radii lie between
+$0$ and $D-1\le T-1$.
 
 \begin{lemma}\label{lem:burn}
-At least $y_j$ shadowed sites in column $x_j^*$ burn by time $T$. Hence
+At least $y_j$ shadowed sites of radius at most $T$ in column $x_j^*$
+burn by time $T+2$. In particular,
 \begin{equation}\label{eq:burn}
                               X\ge\sum_{j=1}^J y_j .
 \end{equation}
 \end{lemma}
+
 \begin{proof}
 Suppose $y_j>0$ and write $x=x_j^*$. For $0\le y<y_j$, the inequality
 $P_{x+y-1}\ge y+1$ puts $(x-1,y)$ in the arm. Thus $(x,y)$ inherits
 its shadow and cannot be effectively protected. The test at zero in
 particular ensures that the horizontal root persists from radius $x-1$.
 
-Let $k$ be the least positive integer with $k>q_{x+k}$. Such a $k$ occurs
-by $q+1$, since $x+q+1\le D+q\le T$ by \eqref{eq:arm}. Minimality and
-monotonicity give $q_{x+k}=k-1$. The site $(x,-k)$ must be clear,
-since a shadow there would extend the run one row further. Thus the fire
-reaches it at time $x+k$.
+Let $k$ be the least positive integer with $k>q_{x+k}$. Such a $k$
+occurs by $q+1$, since $x+q+1\le D+q+1\le T+1$ and $q_{T+1}=q$.
+Minimality and monotonicity give $q_{x+k}=k-1$. The site $(x,-k)$
+must be clear. Its neighbour $(x+1,-k+1)$ in diamond order belongs
+to the run, so a shadow at $(x,-k)$ would extend the run one row
+further. The neighbour can be outside the board when $x=D$, since
+runs are defined on whole diamonds. The entrance $(x,-k)$ itself
+is on the board because $k\le q+1\le a$. The fire reaches it at
+time $x+k$.
 
 For $1\le i<k$, minimality gives $q_{x+i}\ge i$, placing $(x,-i)$
 in the lower part of the root at its own radius. The marks exclude
 effective protections at all these sites. Together with rows $0$ through
-$y_j-1$, they form a shadowed segment in the column. It is inside the
-board because $k\le q+1\le a$ and $h_j\le w\le a$, and its radii are at
-most $T$. No other protection through time $T$ can obstruct the segment,
-since the column survived deletion for the $L$ moves.
+$y_j-1$, they form a shadowed segment in the column. It is on the
+board since $h_j\le J\le a$. Its radii are at most $T$, as $x+q\le T$
+and $x+h_j-1\le D$. Any protection of this segment through time $T+2$
+would therefore be counted by $L$, contrary to the choice of column.
 
 Starting at $(x,-k)$, the fire has
 \[
-                T-x-k\ge D-x-1\ge J-j\ge h_j
+          T+2-x-k\ge D+1-x\ge J+1-j\ge h_j
 \]
-steps to move upwards. The segment has $k-1+y_j$ sites, so at least its
-first $y_j$ sites from below burn by $T$. Some of these may lie below
-the axis. Summing over distinct columns proves \eqref{eq:burn}.
+steps to move upwards. The segment has $k-1+y_j$ sites, so its first
+$y_j$ sites from below, $(x,-k+i)$ for $1\le i\le y_j$, burn by
+$T+2$. Some of these may lie below the axis. Summing over distinct
+columns proves \eqref{eq:burn}.
 \end{proof}
 
 \subsection{Accounting for failed tests}
 
 If $y=y_j<h_j$, put $r=x+y-1$ for $x=x_j^*$. Each of the $q_r$ rows
 already attached below the axis has a mark of radius at most $r$ by
-\eqref{eq:marks}. Those with $x_k\ge x$ satisfy $k\le y-1$, whence
+\eqref{eq:marks}. Those with $x_k\ge x$ satisfy $k\le y-1$, so
 $q_r\le\ell(x)+y$. Using $P_r\le y$, $U_r\le U$ and \eqref{eq:columns},
 we get
 \[
-     r-A_r-K\ge x-1-\ell(x)-y-U-K\ge j-y-1 .
+ r-A_r-K\ge x-1-\ell(x)-y-U-K\ge j-1-y .
 \]
-Since $h_j\le j$ this gives $h_j-y_j\le F_r+1$. Also $x+h_j\le T-1$
-gives $h_j-y_j\le T-r$.
-
-The radii $r$ associated with failures are distinct. Indeed, among columns
-with a failure the first failing row is nondecreasing with $x$. A smaller
-failing row in a later column would have passed in the earlier column,
-contrary to monotonicity of $P_r$. Thus $x+y_j-1$ strictly increases
-along these columns.
-
-The target heights sum to $\lfloor J^2/4\rfloor$. Subtracting the losses
-from failed tests, at most $1+\min(F_r,T-r)$ apiece, gives
+Since $h_j\le j-1$ and $x+h_j\le T+1$, we obtain the two bounds
 \[
-       X\ge \frac{J^2}{4}-J-1-\sum_{r=0}^{T-1}\min(F_r,T-r).
+                    h_j-y_j\le\min(F_r,T-r).
 \]
-On adding \eqref{eq:rank}, the unused part of each $F_r$ is precisely
-$(F_r-(T-r))_+$. The second inequality of \eqref{eq:sums} now gives
-\[
-       X+\C\ge\frac{J^2}{4}-J-1+\frac{H^2}{4}-\frac H2 .
-\]
-Since $J+1=w-L\le N$, we have $(w-L)^2-J^2=2J+1\le2N$.
-Together with $H\le N$ this proves \eqref{eq:target} in the remaining case.
 
-\section{Completion of the proof and averaging}
+The failure radii are distinct. Indeed, if a later column failed at
+a smaller row, that row would have passed in the earlier column.
+This contradicts monotonicity of $P_r$, since the later column tests
+the same row at a larger radius. Thus $x_j^*+y_j-1$ strictly increases
+along columns with a failure.
+
+The targets sum to $\sum_{i=0}^{J-1}\min(i,J-i)=\Phi(J)$.
+Adding \eqref{eq:rank} to the count in \eqref{eq:burn} now gives
+\[
+ X+\C\ge\Phi(J)+\sum_{r=0}^T(F_r-(T-r))_+
+       \ge\Phi(J)+\Phi(H+1).
+\]
+Together with \eqref{eq:need}, this proves \eqref{eq:target} in the
+remaining case.
+
+\section{The optimum and its average}
 
 \begin{proof}[Proof of Theorem~\ref{thm:point}]
-The wall of Section~\ref{sec:wall} saves at least $B$ vertices. For the
-upper bound, if $T=N$, \eqref{eq:early} gives $\sum_{t=1}^N e_t-X\le N$.
-Otherwise, combining \eqref{eq:early}, \eqref{eq:late} and \eqref{eq:target}
-cancels both quadratic terms and yields
-\[
-        \sum_{t=1}^N e_t-X\le T+2w+2N=3N+w\le4N .
-\]
-Including all $M$ sites beyond radius $N$, every play saves at most
-$B+b-a+4N\le B+5N$ vertices.
+For $T<N$, adding \eqref{eq:early} and \eqref{eq:target} gives
+$\sum_{t=1}^N e_t-X\le s+w=a$. For $T=N$ this follows from
+\eqref{eq:early} alone. Including all $M$ sites beyond radius $N$,
+\eqref{eq:budget} now bounds the number saved in every play by $nd-bc$.
+The wall in Section~\ref{sec:wall} attains this bound.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:rate}]
-Choose $u$ and $v$ independently and uniformly in $[0,1)$. Then
-$(\lfloor nu\rfloor,\lfloor nv\rfloor)$ is uniform on $\{0,\ldots,N\}^2$.
-Write $\alpha\le\beta$ for the ordered values of $\min(u,1-u)$ and
-$\min(v,1-v)$. Each side distance divided by $n$ differs from the
-corresponding continuous distance by at most $1/n$. Ordering preserves
-this bound. In particular, $d/n$ is within $1/n$ of $1-\alpha$, and
-$b/n$ is within $1/n$ of $\beta$.
-
-Since $B/n^2=d/n-(b/n)(1-b/n)$ and $z(1-z)$ is $1$-Lipschitz on
-$[0,1]$, Theorem~\ref{thm:point} gives
+Write $m=\lfloor N/2\rfloor$ and $p=m(m+1)$. For source coordinates
+$i,j\in\{0,\ldots,N\}$, the two smaller distances $a,b$ are the
+ordered values of $f(i),f(j)$, where $f(i)=\min(i,N-i)$. We have
 \[
-   \left|\frac{S(o)}{n^2}-(1-\alpha-\beta+\beta^2)\right|
-      \le\frac{5(n-1)}{n^2}+\frac2n\le\frac7n .
+             S(o)=nN-n(a+b)+b(b+1).
 \]
-The two folded coordinates are independent and uniform on $[0,1/2]$.
-Hence $\E(\alpha+\beta)=1/2$ and $\Pr(\beta\le t)=4t^2$ for
-$0\le t\le1/2$. It follows that $\E\beta^2=\int_0^{1/2}8t^3\,dt=1/8$.
-Taking expectations gives the assertion.
+Now $\sum_{i=0}^N f(i)=\lfloor N^2/4\rfloor$. For $1\le h\le m$,
+exactly $(2h)^2$ sources have $b<h$, since there are $2h$ choices
+of each coordinate. Summing the increments of $b(b+1)$ gives
+\[
+ \sum_o b(b+1)=\sum_{h=1}^m2h(n^2-4h^2)=pn^2-2p^2 .
+\]
+Consequently
+\[
+ n^4\rho(\G)=n^3N-2n^2\lfloor N^2/4\rfloor+pn^2-2p^2 .
+\]
+For $n=2k$ the pair $(\lfloor N^2/4\rfloor,p)$ is $(k(k-1),k(k-1))$,
+and for $n=2k+1$ it is $(k^2,k(k+1))$. Substitution gives the stated
+formula.
 \end{proof}
 
-\paragraph{Scope.}
-The bound $7/n$ is explicit. We do not determine the sharp constant in the
-$O(1/n)$ error or whether $n(\rho(\G)-5/8)$ has a limit. The theorem concerns only finite square grids. Analogous
-questions for hexagonal and triangular grids are outside its scope.
+\section{When a wall across a rectangle is optimal}
 
-\paragraph{Finite checks.}
-The accompanying \texttt{verify.py} computes exact optima for
-$2\le n\le5$ by a separate search over burning and protected sets.
-It also compares ordinary fire spread with the shadow calculation,
-enumerating all legal prefixes of length $n-1$ up to source symmetry
-for $2\le n\le4$ and testing selected longer plays. These checks are
-independent of the proof for arbitrary $n$.
+In a rectangle we label the sides by direction. Write the board as
+$[-a,d]\times[-b,c]$, with $a\le d$, $b\le c$, and put
+$m=a+d+1$, $n=b+c+1$. The wall of Section~\ref{sec:wall} runs across
+the $n$ rows and protects the region on its right.
+
+\begin{corollary}\label{cor:rect}
+Let $m,n\ge2$. Suppose $d\ge c$, breaking ties in favour of the
+longer horizontal side. If $m\ge n-2$ and $a\le b+2$, then
+\[
+             S(o)=nd-bc+\one_{\{a=b+2\}} .
+\]
+In particular this determines $S(o)$ whenever $|m-n|\le2$.
+
+For $m>n$, without any restriction on $d-c$, the wall across the
+$n$ rows followed by idling is optimal if and only if $a\le b+1$.
+For a uniform source, writing $\epsilon=\one_{\{n\ \mathrm{odd}\}}$, we have
+\begin{align*}
+ \rho(P_{n+1}\square P_n)
+ &=\frac58-\frac{3n^2+4n-(2n+1)\epsilon}{8n^2(n+1)^2},\\
+ \rho(P_{n+2}\square P_n)
+ &=\frac58+\frac{16(n-2)-(4n+1)\epsilon}{8n^2(n+2)^2}.
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+We first record how far the layer argument works. If $d\ge c$, choose
+an integer cutoff $N=d+\tau$ with
+\[
+             0\le\tau\le\min(d,a+1,b+1).
+\]
+We also allow $\tau=a+2$ if $\tau\le\min(d,b+1)$ and $d>c$.
+Then the proof of \eqref{eq:goal} gives $\sum_{t=1}^N e_t-X\le\tau$,
+where $X$ counts returns through radius $N$ as before.
+
+Here are the geometric checks. In Lemma~\ref{lem:clip}, adjacent
+side distances sum to at most $d+c$ and $\sigma\le\tau\le c+1$.
+In the transition argument $w=\tau-s$ and $d-s\ge w$.
+In Section~\ref{sec:return} we have $w\ge J\ge2$, $H<w\le d$ and
+$D-q-L-J=d-\tau+U+K\ge0$. The entrance below the axis and the
+tested rows above it require distances at most
+\[
+ q+1\le s+1-\eta\le\tau-1-\eta,\qquad h_j-1\le J-2\le\tau-2 ,
+\]
+respectively. Both transverse distances are at least $\tau-1$,
+except possibly when $\tau=a+2$ and the chosen arm points vertically
+in the original rectangle. In that case they are at least $\tau-2$,
+and $\eta\ge d-c\ge1$. Thus the entrance and the entire segment
+used in Lemma~\ref{lem:burn} are still on the board.
+
+Choose the cutoff to leave at most one site beyond it on the left. Take
+\[
+ N=\begin{cases}
+ n-1 & a\le b,\\
+ n   & a=b+1\text{ or }(a=b+2,\ c>b),\\
+ n+1 & a=b+2,\ c=b .
+ \end{cases}
+\]
+We may first shorten the right side to $d'=\min(d,N)$. Restricting
+any play to this smaller board, idling on omitted moves, can only
+decrease the burning set inside it, by induction on time. Hence
+restoring the omitted columns adds at most $n(d-d')$ to the optimum.
+
+We have $d'\ge\max(a,c)$. For $\tau=N-d'$ the cutoff conditions
+hold. When $a\le b$, we have $\tau\le b$ and $\tau\le a+2$ by
+$m\ge n-2$. Equality $\tau=a+2$ forces $m=n-2$, hence $d'=d>c$
+by the tie convention. For $N=n$ we have $\tau\le b+1\le a$.
+In the last case $d'\ge a=b+2$ gives $\tau\le b$.
+
+Put $p(x)=x(x+1)/2$. The two right corners contribute
+$p(c-\tau)+p(b-\tau)$ sites beyond the cutoff, with $p(-1)=0$.
+The allowance through the cutoff is $p(N)-\tau^2$. Their sum is
+\[
+ p(c-\tau)+p(b-\tau)+p(N)-\tau^2
+       =nd'-bc+p(N-n).
+\]
+For $N=n-1,n$ the last term vanishes. For $N=n+1$ it is one.
+On the left only the case $a=b+2$ and $c>b$ leaves a site beyond
+the cutoff, namely $(-a,c)$. This proves the asserted upper bound
+after restoring the omitted columns.
+
+The wall saves $nd-bc$ vertices. Its left side is connected to the
+origin along the rows and the column $x=0$, so idling thereafter
+saves exactly this number. If $a\ge b+2$, the firefighter can still
+protect $(-a,c)$ in round $n+1$, since $a+c\ge n+1$. This supplies
+the extra vertex when $a=b+2$. For $|m-n|\le2$, orient the board
+so that $d\ge c$ with the stated tie convention. Then
+$a-b=m-n-(d-c)\le2$. Finally, if $m>n$ and $a\le b+1$, then
+$d-c=m-n-(a-b)\ge0$. These observations prove both optimality claims.
+
+For the averages take $m=n+r$, $r=1,2$, keeping the longer side
+horizontal. The two orientations give the single expression
+\[
+ S(o)=n(m-1-a)-b(n-1-b)+(a-b-r)_+(a+b+1)
+                +\one_{\{r=2,\ a=b+2\}} .
+\]
+Indeed, for $d<c$ interchanging the axes increases the wall count
+by $(c-d)(a+b+1)$. The extra vertex occurs only in a tie for $r=2$.
+The sum of the first two terms over the sources is
+\[
+ n^2m(m-1)-n^2\lfloor(m-1)^2/4\rfloor
+              -mn(n-1)(n-2)/6 ,
+\]
+since $b(n-1-b)=j(n-1-j)$ in row $j$, indexed from zero.
+For the third term, sum the increments $2h-r$ over $b+r<h\le a$.
+There are $m-2h$ choices of column and $2(h-r)$ choices of row at
+level $h$. With $k=\lfloor(m-1)/2\rfloor$ the sum is
+\[
+ \sum_{h=r+1}^k(2h-r)(m-2h)\,2(h-r).
+\]
+For $r=1$ this equals $k(k-1)(2k^2+1)/3$ for even $n$
+and $2k(k-1)(k+1)^2/3$ for odd $n$. For $r=2$ it equals
+$2(k-2)(k-1)k(2n+1-3k)/3$, and the indicator adds $2(n-2)$
+since each of the $m-4$ columns with $a\ge2$ has two qualifying rows.
+Adding and dividing by $m^2n^2$ gives the two formulas.
+\end{proof}
+
+\section*{Formalization}
+
+For square grids the accompanying Lean~4 development proves the asymptotic result
+independently of the exact count. For $B=nd-b(c+1)$ it establishes
+$B\le S(o)\le B+5(n-1)$ for every source, and proves both
+$|\rho(\G)-5/8|\le7/n$ and the limit $5/8$. It includes the game,
+the optimization over legal plays, the shadow and clipping estimates,
+and versions of the deficit and return arguments with linear slack.
+The exact identities in Theorem~\ref{thm:point} and
+Corollary~\ref{cor:rate}, the two extra rounds in
+Lemma~\ref{lem:burn} and the rectangular extension in
+Corollary~\ref{cor:rect} are proved here on paper. The separate finite
+checks in \texttt{verify.py} include an exhaustive optimization for
+$2\le n\le5$. No calculation by that program is used in the proofs.
 
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{4}
 \raggedright
+\bibitem{FM}
+S.~Finbow and G.~MacGillivray,
+\href{https://ajc.maths.uq.edu.au/v43.p057}{\emph{The firefighter problem:
+a survey of results, directions and questions}},
+Australas. J. Combin. \textbf{43} (2009), 57--77.
+
 \bibitem{GKP}
 T.~Gaven\v{c}iak, J.~Kratochv\'{\i}l and P.~Pra{\l}at,
 \emph{Firefighting on square, hexagonal, and triangular grids},
 Discrete Mathematics \textbf{337} (2014), 142--155.
 \href{https://doi.org/10.1016/j.disc.2014.06.020}{doi:10.1016/j.disc.2014.06.020}.
 \href{https://arxiv.org/abs/1305.7076}{arXiv:1305.7076} (2013).
+
+\bibitem{MW}
+G.~MacGillivray and P.~Wang,
+\href{https://combinatorialpress.com/jcmcc-articles/volume-047/on-the-firefighter-problem/}{\emph{On the firefighter problem}},
+J. Combin. Math. Combin. Comput. \textbf{47} (2003), 83--96.
+
+\bibitem{WM}
+P.~Wang and S.~A.~Moeller,
+\href{https://combinatorialpress.com/jcmcc-articles/volume-041/fire-control-on-graphs/}{\emph{Fire control on graphs}},
+J. Combin. Math. Combin. Comput. \textbf{41} (2002), 19--34.
 \end{thebibliography}
 \end{document}

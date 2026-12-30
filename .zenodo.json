@@ -1,9 +1,11 @@
 {
-  "title": "The Asymptotic Surviving Rate of the Finite Square Grid is 5/8",
+  "title": "The Exact Surviving Rate of Finite Square Grids",
   "upload_type": "publication",
   "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
   "publication_date": "2026-12-28",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,13 +16,13 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>On the finite n by n square grid, one firefighter protects a vertex before each spread from a single initial fire. For a source at ordered distances a ≤ b ≤ c ≤ d from the four sides, the maximum number of survivors lies between nd − b(c + 1) and nd − b(c + 1) + 5(n − 1). The upper bound tracks runs of vertices cut off from shortest paths and counts later ignitions along return paths.</p><p>For a uniformly chosen source, the optimal expected fraction saved differs from 5/8 by at most 7/n. This proves the finite square grid conjecture of Gavenčiak, Kratochvíl and Prałat.</p><p>Version 1.0.1 adds an end-to-end Lean 4 formalization companion archive (<code>firefighter-5-8-lean4-v101.tar.gz</code>), formally verifying all seven numbered results across 20 audited root declarations and four independent kernel gates without custom axioms; optional finite Python search scripts remain outside the Lean kernel.</p>",
+  "description": "<p>For a known starting vertex of an n by n grid with n ≥ 2, one firefighter may protect a vertex before each spread. If the distances to the four sides in increasing order are a, b, c, d, the maximum number saved is nd − bc. This establishes optimality of the wall proposed by Wang and Moeller. For a uniform starting vertex the expected optimal fraction saved equals 5/8 − 1/(2n²) for even n, with a further subtraction of 1/(8n⁴) for odd n. The central fraction converges to 1/4.</p><p>The proof compares shortest paths with later arrivals along columns. It gives exact counts and averages on grids whose side lengths differ by one or two and characterizes when a wall across the shorter side followed by idling is optimal.</p>",
   "keywords": [
     "firefighter problem",
     "surviving rate",
     "square grid",
-    "graph theory",
-    "Lean 4"
+    "rectangular grid",
+    "graph theory"
   ],
   "related_identifiers": [
     {
